@@ -44,8 +44,8 @@ if (formRegistro) {
         };
         localStorage.setItem("usuario", JSON.stringify(nuevo));
 
-        alert("¡Registro exitoso! Ahora inicia sesión 💗");
-        window.location.href = "inicio_sesion.html";
+        alert("¡Registro exitoso! Ahora inicia sesión.");
+        window.location.href = "Login.php";
     });
 }
 
@@ -56,7 +56,7 @@ const formLogin = $("#loginForm");
 if (formLogin) {
     formLogin.addEventListener("submit", e => {
         e.preventDefault();
-        window.location.href = "user.html";
+        window.location.href = "user.php";
     });
 }
 
@@ -65,7 +65,7 @@ if (formContacto) {
     formContacto.addEventListener("submit", e => {
         e.preventDefault();
         alert("¡Gracias por escribirnos! Pronto te respondemos");
-        window.location.href = "index.html";
+        window.location.href = "index.php";
     });
 }
 
