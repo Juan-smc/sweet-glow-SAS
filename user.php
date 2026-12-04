@@ -12,10 +12,10 @@
         <h1 class="oswald-bold">Perfil del usuario</h1>
         <nav>
             <ul>
-                <li><a href="user.html">Perfil</a></li>
-                <li><a href="Inventario.html">Inventario</a></li>
-                <li><a href="facturacion.html">Facturación</a></li>
-                <li><a href="index.html">Salir</a></li>
+                <li><a href="user.php">Perfil</a></li>
+                <li><a href="Inventario.php">Inventario</a></li>
+                <li><a href="facturacion.php">Facturación</a></li>
+                <li><a href="index.php">Salir</a></li>
             </ul>
         </nav>
     </header>
@@ -27,9 +27,16 @@
 
         <section id="us">
             <img src="imagenes/usuario.png" alt="Foto de perfil">
-            <p>Nombre de usuario: <span id="nombreUsuario"></span></p>
-            <p>Correo electrónico: <span id="correoUsuario"></span></p>
-            <p>Cargo: <span id="cargoUsuario"></span></p>
+            <?php
+session_start();
+if (!isset($_SESSION['nombre_usuario'])) {
+    header("Location: Login.php");
+    exit();
+}
+?>
+            <p>Nombre de usuario: <?php echo $_SESSION['nombre_usuario']; ?></p>
+            <p>Correo electrónico: <?php echo $_SESSION['correo_usuario']; ?></p>
+            <p>Cargo: <?php echo $_SESSION['cargo_usuario']; ?></p>
         </section>
     </main>
 

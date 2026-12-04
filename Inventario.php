@@ -12,10 +12,10 @@
         <h1 class="oswald-bold">Inventario</h1>
         <nav>
             <ul>
-                <li><a href="user.html">Perfil</a></li>
-                <li><a href="Inventario.html">Inventario</a></li>
-                <li><a href="facturacion.html">Facturación</a></li>
-                <li><a href="index.html">Salir</a></li>
+                <li><a href="user.php">Perfil</a></li>
+                <li><a href="Inventario.php">Inventario</a></li>
+                <li><a href="facturacion.php">Facturación</a></li>
+                <li><a href="index.php">Salir</a></li>
             </ul>
         </nav>
     </header>

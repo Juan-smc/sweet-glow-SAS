@@ -12,11 +12,11 @@
         <h1 class="oswald-bold">Sweet Glow</h1>
         <nav>
             <ul>
-               <li><a href="index.html">Inicio</a></li>
-                <li><a href="Nosotros.html">Sobre nosotros</a></li>
-                <li><a href="Form.html">Regístrate</a></li>
-                <li><a href="Inicio_Sesion.html">Ingresar</a></li>
-                <li><a href="contacto.html">Contáctanos</a></li>
+               <li><a href="index.php">Inicio</a></li>
+                <li><a href="Nosotros.php">Sobre nosotros</a></li>
+                <li><a href="Form.php">Regístrate</a></li>
+                <li><a href="Login.php">Ingresar</a></li>
+                <li><a href="contacto.php">Contáctanos</a></li>
             </ul>
         </nav>
     </header>

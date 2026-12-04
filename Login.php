@@ -7,7 +7,7 @@
     <title>Inicio de sesión | Sweet Glow</title>
 </head>
 <body>
-    <a class="volver" href="index.html">← Volver al inicio</a>
+    <a class="volver" href="index.php">← Volver al inicio</a>
     <img class="logo-form" src="imagenes/logo.png" alt="Logo de Sweet Glow">
 
     <form id="loginForm">
@@ -23,7 +23,7 @@
             </div>
         </fieldset>
         <button type="submit">Iniciar sesión</button>
-        <a class="enlace-form" href="Form.html"><p>¿No tienes cuenta? Regístrate aquí.</p></a>
+        <a class="enlace-form" href="Form.php"><p>¿No tienes cuenta? Regístrate aquí.</p></a>
     </form>
 
     <script src="app.js"></script>

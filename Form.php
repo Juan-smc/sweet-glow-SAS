@@ -7,7 +7,7 @@
     <title>Regístrate | Sweet Glow</title>
 </head>
 <body>
-    <a class="volver" href="index.html">← Volver al inicio</a>
+    <a class="volver" href="index.php">← Volver al inicio</a>
 
     <form id="registroForm">
         <fieldset>
@@ -41,7 +41,7 @@
             </div>
         </fieldset>
         <button type="submit">Registrarse</button>
-        <a class="enlace-form" href="Inicio Sesion.html"><p>¿Ya tienes una cuenta? Inicia sesión aquí.</p></a>
+        <a class="enlace-form" href="Login.php"><p>¿Ya tienes una cuenta? Inicia sesión aquí.</p></a>
     </form>
 
     <script src="app.js"></script>

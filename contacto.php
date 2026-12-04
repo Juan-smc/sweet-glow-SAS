@@ -7,7 +7,8 @@
     <title>Contáctanos | Sweet Glow</title>
 </head>
 <body>
-    <a class="volver" href="index.html">← Volver al inicio</a>
+    
+    <a class="volver" href="index.php">← Volver al inicio</a>
     <img class="logo-form" src="imagenes/logo.png" alt="Logo de Sweet Glow">
 
     <form id="contactoForm">
