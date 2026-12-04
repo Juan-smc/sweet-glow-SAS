@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
-
-
+ 
+ 
 // Lista de trabajadores 
 const trabajadores = [
     { nombre: "Gabriela Royero", correo: "gabriela.royero@sweetglow.com", telefono: "+57 123 456 7890", cargo: "Gerente" },
@@ -9,12 +9,12 @@ const trabajadores = [
     { nombre: "Danna Pérez", correo: "danna.perez@sweetglow.com", telefono: "+57 123 456 7890", cargo: "Secretaria" },
     { nombre: "Luis Martínez", correo: "luis.martinez@sweetglow.com", telefono: "+57 123 456 7890", cargo: "Subgerente" }
 ];
-
+ 
 let usuario = trabajadores[0];
 if (localStorage.getItem("usuario")) {
     usuario = JSON.parse(localStorage.getItem("usuario"));
 }
-
+ 
 function mostrarDatosUsuario() {
     if (!$("#nombreUsuario")) return; // esta página no tiene perfil
     $("#nombreUsuario").textContent = usuario.nombre;
@@ -23,18 +23,18 @@ function mostrarDatosUsuario() {
     $("#cargoUsuario").textContent = usuario.cargo;
 }
 mostrarDatosUsuario();
-
-
+ 
+ 
 const formRegistro = $("#registroForm");
 if (formRegistro) {
     formRegistro.addEventListener("submit", e => {
         e.preventDefault();
-
+ 
         if ($("#password").value !== $("#confirm_password").value) {
             alert("Las contraseñas no coinciden.");
             return;
         }
-
+ 
         const selectCargo = $("#cargo");
         const nuevo = {
             nombre: $("#nombre").value,
@@ -43,23 +43,15 @@ if (formRegistro) {
             cargo: selectCargo.options[selectCargo.selectedIndex].text
         };
         localStorage.setItem("usuario", JSON.stringify(nuevo));
-
+ 
         alert("¡Registro exitoso! Ahora inicia sesión.");
         window.location.href = "Login.php";
     });
 }
-
-
-/* ===== INICIO DE SESION ===== */
-
-const formLogin = $("#loginForm");
-if (formLogin) {
-    formLogin.addEventListener("submit", e => {
-        e.preventDefault();
-        window.location.href = "user.php";
-    });
-}
-
+ 
+ 
+/* El login lo procesa Login.php (PHP + sesión) */
+ 
 const formContacto = $("#contactoForm");
 if (formContacto) {
     formContacto.addEventListener("submit", e => {
@@ -68,7 +60,7 @@ if (formContacto) {
         window.location.href = "index.php";
     });
 }
-
+ 
 let inventario = [
     { nombre: "Estilo 1", precio: 5000, cantidad: 1 },
     { nombre: "Estilo 2", precio: 6000, cantidad: 1 },
@@ -77,28 +69,28 @@ let inventario = [
 if (localStorage.getItem("inventario")) {
     inventario = JSON.parse(localStorage.getItem("inventario"));
 }
-
+ 
 function guardarInventario() {
     localStorage.setItem("inventario", JSON.stringify(inventario));
 }
-
+ 
 function celda(texto) {
     const td = document.createElement("td");
     td.textContent = texto;
     return td;
 }
-
+ 
 function mostrarInventario() {
     const tabla = $("#tablaInventario");
     if (!tabla) return; 
     tabla.innerHTML = "";
-
+ 
     inventario.forEach((producto, index) => {
         const tr = document.createElement("tr");
         tr.appendChild(celda(producto.nombre));
         tr.appendChild(celda("$" + producto.precio.toLocaleString("es-CO")));
         tr.appendChild(celda(producto.cantidad));
-
+ 
         const tdBoton = document.createElement("td");
         const boton = document.createElement("button");
         boton.type = "button";
@@ -107,17 +99,17 @@ function mostrarInventario() {
         boton.addEventListener("click", () => eliminarProducto(index));
         tdBoton.appendChild(boton);
         tr.appendChild(tdBoton);
-
+ 
         tabla.appendChild(tr);
     });
 }
-
+ 
 function eliminarProducto(index) {
     inventario.splice(index, 1);
     guardarInventario();
     mostrarInventario();
 }
-
+ 
 const formInventario = $("#inventarioForm");
 if (formInventario) {
     formInventario.addEventListener("submit", e => {
@@ -125,7 +117,7 @@ if (formInventario) {
         const nombre = $("#producto").value.trim();
         const precio = parseFloat($("#precio").value);
         const cantidad = parseInt($("#cantidad").value);
-
+ 
         if (nombre && !isNaN(precio) && !isNaN(cantidad)) {
             inventario.push({ nombre, precio, cantidad });
             guardarInventario();
@@ -137,15 +129,15 @@ if (formInventario) {
     });
 }
 mostrarInventario();
-
-
+ 
+ 
 /* ===== FACTURACION ===== */
-
+ 
 if ($("#items")) {
     const fmt = n => Math.round(n).toLocaleString("es-CO");
     const FILAS = 5;
     const tbody = $("#items tbody");
-
+ 
     function nuevaFila(i, datos = {}) {
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -156,7 +148,7 @@ if ($("#items")) {
             <td class="total">-</td>`;
         tbody.appendChild(tr);
     }
-
+ 
     function aLetras(n) {
         const U = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
         const D = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
@@ -177,7 +169,7 @@ if ($("#items")) {
         if (resto) t += menor1000(resto);
         return t.trim();
     }
-
+ 
     function calcular() {
         let subtotal = 0;
         tbody.querySelectorAll("tr").forEach(tr => {
@@ -195,13 +187,13 @@ if ($("#items")) {
         const letras = aLetras(Math.round(total));
         $("#letras").textContent = letras.charAt(0).toUpperCase() + letras.slice(1) + " pesos M/CTE";
     }
-
+ 
     nuevaFila(0, { ref: "1", desc: "Detalles personalizados", cant: 3, precio: 360000 });
     for (let i = 1; i < FILAS; i++) nuevaFila(i);
-
+ 
     $("#agregar").addEventListener("click", () => nuevaFila(tbody.children.length));
     $("#factura").addEventListener("input", calcular);
-
+ 
     // fechas con la hora local 
     const hoy = new Date();
     const iso = d => d.toLocaleDateString("en-CA");
@@ -209,10 +201,10 @@ if ($("#items")) {
     venc.setDate(venc.getDate() + 30);
     $("#f_exp").value = iso(hoy);
     $("#f_ven").value = iso(venc);
-
+ 
     document.querySelectorAll('input[name="pago"]').forEach(r => r.addEventListener("change", () => {
         $("#f_ven").value = r.value === "contado" ? iso(hoy) : iso(venc);
     }));
-
+ 
     calcular();
 }

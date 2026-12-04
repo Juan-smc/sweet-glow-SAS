@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION["nombre_usuario"])) {
+    header("Location: Login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,27 +26,20 @@
             </ul>
         </nav>
     </header>
-
+ 
     <main>
         <section class="hero">
             <h1>Datos del trabajador</h1>
         </section>
-
+ 
         <section id="us">
             <img src="imagenes/usuario.png" alt="Foto de perfil">
-            <?php
-session_start();
-if (!isset($_SESSION['nombre_usuario'])) {
-    header("Location: Login.php");
-    exit();
-}
-?>
-            <p>Nombre de usuario: <?php echo $_SESSION['nombre_usuario']; ?></p>
-            <p>Correo electrónico: <?php echo $_SESSION['correo_usuario']; ?></p>
-            <p>Cargo: <?php echo $_SESSION['cargo_usuario']; ?></p>
+            <p>Nombre de usuario: <?= htmlspecialchars($_SESSION["nombre_usuario"]) ?></p>
+            <p>Correo electrónico: <?= htmlspecialchars($_SESSION["correo_usuario"]) ?></p>
+            <p>Cargo: <?= htmlspecialchars($_SESSION["cargo_usuario"]) ?></p>
         </section>
     </main>
-
+ 
     <footer>
         <div class="footerContenido">
             <div class="footerCol">
@@ -59,7 +59,7 @@ if (!isset($_SESSION['nombre_usuario'])) {
             </div>
         </div>
     </footer>
-
-    <script src="App.js"></script>
+ 
+    <script src="app.js"></script>
 </body>
 </html>
