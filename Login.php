@@ -10,7 +10,7 @@
     <a class="volver" href="index.php">← Volver al inicio</a>
     <img class="logo-form" src="imagenes/logo.png" alt="Logo de Sweet Glow">
 
-    <form id="loginForm" action="login_process.php" method="POST">
+    <form id="loginForm" action="index.php" method="POST">
         <fieldset>
             <legend>Inicio de sesión</legend>
             <div>
